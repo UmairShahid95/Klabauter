@@ -1,0 +1,37 @@
+# Klabauter configuration — models + runtime settings (single config artifact, §7).
+#
+# A model is "available" only if it needs no API key, or its api_key_env is set.
+# Cloud models use pay-per-use developer API KEYS (not chat subscriptions).
+# `local` runs entirely on your GPU via ollama — free, private, no key.
+# Adding a provider = one entry here + an env var, no code change (§3).
+
+models:
+  local:
+    # ollama_chat/ (not ollama/) routes through Ollama's chat/tools endpoint.
+    # On an 8 GB GPU: the 32B won't fit, AND Ollama's local vision models
+    # (qwen2.5vl) do not support tool calls — so the tool-driven loop uses a
+    # small tool-capable TEXT model. Vision (M2) needs a both-capable model, a
+    # describe-then-act split, or the cloud/subscription brain. See §3.1.
+    litellm_model: ollama_chat/llama3.2   # verified tool-calling; upgrade: ollama_chat/qwen2.5:7b
+    api_base: http://127.0.0.1:11434   # host-networked app; on the bridge use http://ollama:11434
+    vision: false
+  claude:
+    litellm_model: anthropic/claude-opus-4-8
+    api_key_env: ANTHROPIC_API_KEY
+    vision: true
+  gpt:
+    litellm_model: openai/gpt-4.1
+    api_key_env: OPENAI_API_KEY
+    vision: true
+  gemini:
+    litellm_model: gemini/gemini-2.5-pro
+    api_key_env: GEMINI_API_KEY
+    vision: true
+
+default_model: local
+
+settings:
+  max_tool_iterations: 25
+  task_wall_clock_s: 300
+  no_progress_repeats: 3
+  stt_model: distil-large-v3   # M1+; large-v3 available as an option (§9)

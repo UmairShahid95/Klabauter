@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "klabauter"
+version = "0.0.0"
+description = "Voice-controlled AI desktop agent for Linux (M0: brain-only text loop)"
+requires-python = ">=3.11"
+dependencies = [
+    "litellm>=1.40",
+    "pyyaml>=6",
+    "pydantic>=2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff", "black"]
+
+[tool.setuptools]
+packages = ["app", "app.tools"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+
+[tool.black]
+line-length = 100
